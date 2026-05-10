@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BRR Design Studio & Builders Pvt. Ltd. - Designing Timeless Spaces</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #b8975a;
+    --gold-light: #d4b07a;
+    --dark: #1a1a1a;
+    --charcoal: #2c2c2c;
+    --warm-white: #f8f6f2;
+    --cream: #f0ece4;
+    --text-muted: #7a7570;
+    --border: rgba(184,151,90,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(26,26,26,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 4vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: all 0.4s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.75);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+  .nav-toggle span {
+    display: block; width: 24px; height: 1.5px; background: #fff; margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  /* ── HERO ── */
+  #page-top {
+    height: 100vh; min-height: 600px;
+    background: linear-gradient(135deg, #0e0e0e 0%, #1c1712 50%, #0a0a0a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,151,90,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 20% 80%, rgba(184,151,90,0.05) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    text-align: center; z-index: 2; padding: 0 2rem;
+    animation: heroIn 1.2s cubic-bezier(0.22,1,0.36,1) forwards;
+    opacity: 0; transform: translateY(40px);
+  }
+  @keyframes heroIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.6;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    font-weight: 300; color: #fff; line-height: 1.05;
+    letter-spacing: -0.01em; margin-bottom: 1.25rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.95rem; color: rgba(255,255,255,0.55);
+    font-weight: 300; letter-spacing: 0.08em; margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    display: inline-block; padding: 0.85rem 2.5rem;
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    transition: all 0.35s; cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--gold); color: var(--dark);
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 40px; background: rgba(184,151,90,0.4);
+  }
+  @keyframes bounce {
+    0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)}
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 6vw; }
+  .section-label {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400; line-height: 1.15; margin-bottom: 1rem;
+  }
+  hr.divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 1.5rem 0 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #section-about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image-wrap img {
+    width: 100%; height: 520px; object-fit: cover; display: block;
+  }
+  .about-image-wrap::before {
+    content: ''; position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 1px solid var(--border); z-index: 0; pointer-events: none;
+  }
+  .about-image-wrap img { position: relative; z-index: 1; }
+  .about-accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic; color: var(--gold);
+    margin-bottom: 1rem; font-weight: 300;
+  }
+  .about-text { font-size: 0.95rem; line-height: 1.9; color: #4a4540; margin-bottom: 2rem; }
+  .stat-row { display: flex; gap: 3rem; margin-bottom: 2.5rem; }
+  .stat { border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; color: var(--dark); line-height: 1;
+  }
+  .stat-lbl { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+
+  /* ── SERVICES ── */
+  #section-services { background: var(--dark); }
+  #section-services .section-title { color: #fff; }
+  #section-services .section-label { color: var(--gold); }
+  #section-services hr.divider { border-color: rgba(184,151,90,0.2); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px; background: rgba(184,151,90,0.15);
+  }
+  .service-card {
+    background: var(--charcoal); padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: #222; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: rgba(184,151,90,0.15);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.85rem; line-height: 1.8; color: rgba(255,255,255,0.5); }
+
+  /* ── TESTIMONIALS ── */
+  #section-projects { background: var(--warm-white); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .testimonial {
+    background: #fff; padding: 2.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .testimonial::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: var(--gold); opacity: 0.3;
+    position: absolute; top: 1rem; left: 1.5rem; line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 0.9rem; line-height: 1.85; color: #555;
+    margin-bottom: 1.5rem; padding-top: 2rem;
+  }
+  .testimonial-author { font-weight: 600; font-size: 0.85rem; color: var(--dark); }
+  .testimonial-role { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+  /* ── PORTFOLIO ── */
+  #section-portfolio { background: var(--cream); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .portfolio-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; background: #ccc; cursor: pointer;
+  }
+  .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .portfolio-item:hover img { transform: scale(1.08); }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, transparent 50%);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: #fff; font-weight: 400;
+  }
+  /* Placeholder gradients for portfolio items */
+  .pi-1 { background: linear-gradient(135deg,#2d4a2d,#4a6741); }
+  .pi-2 { background: linear-gradient(135deg,#2d3a4a,#3a4d6a); }
+  .pi-3 { background: linear-gradient(135deg,#3a2d2d,#6a4141); }
+  .pi-4 { background: linear-gradient(135deg,#2d2d3a,#41416a); }
+
+  /* ── TEAM ── */
+  #section-team { background: var(--dark); }
+  #section-team .section-title { color: #fff; }
+  #section-team .section-label { color: var(--gold); }
+  #section-team hr.divider { border-color: rgba(184,151,90,0.2); }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .team-card { text-align: center; }
+  .team-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--gold);
+    background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: #fff; margin-bottom: 0.25rem;
+  }
+  .team-role { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .team-bio { font-size: 0.78rem; line-height: 1.7; color: rgba(255,255,255,0.4); }
+
+  /* ── BLOG ── */
+  #section-blog { background: var(--warm-white); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .blog-card { background: #fff; border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .blog-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    background: var(--cream);
+  }
+  .blog-content { padding: 1.75rem; }
+  .blog-date { font-size: 0.68rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .blog-title-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; color: var(--dark);
+    margin-bottom: 0.75rem; line-height: 1.35;
+  }
+  .blog-excerpt { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+  .blog-link { font-size: 0.73rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+
+  /* ── CONTACT ── */
+  #section-contact { background: var(--dark); }
+  #section-contact .section-title { color: #fff; }
+  #section-contact .section-label { color: var(--gold); }
+  #section-contact hr.divider { border-color: rgba(184,151,90,0.2); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+  .contact-info { }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 0; border-bottom: 1px solid rgba(184,151,90,0.12);
+  }
+  .contact-icon { font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+  .contact-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+  .contact-val { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+  .contact-val a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .contact-val a:hover { color: var(--gold); }
+  .contact-form { }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,151,90,0.2); padding: 0.9rem 1rem;
+    color: #fff; font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { height: 130px; resize: vertical; }
+  .btn-submit {
+    width: 100%; padding: 1rem;
+    background: var(--gold); border: none; color: var(--dark);
+    font-family: 'Jost', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0d0d; padding: 2.5rem 6vw;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(184,151,90,0.15);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: rgba(255,255,255,0.6); font-weight: 400;
+  }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(184,151,90,0.3);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--gold); font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: rgba(26,26,26,0.98); padding: 2rem; gap: 1.5rem; }
+    .nav-toggle { display: block; }
+    #section-about { grid-template-columns: 1fr; }
+    .about-image-wrap { display: none; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 5rem 5vw; }
+  }
+  @media (max-width: 560px) {
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .stat-row { gap: 1.5rem; flex-wrap: wrap; }
+  }
+
+  /* ── ANIMATE ON SCROLL ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#page-top" class="nav-logo">BRR <span>Design Studio</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#page-top">Home</a></li>
+    <li><a href="#section-about">About</a></li>
+    <li><a href="#section-services">Services</a></li>
+    <li><a href="#section-projects">Projects</a></li>
+    <li><a href="#section-portfolio">Portfolio</a></li>
+    <li><a href="#section-team">Team</a></li>
+    <li><a href="#section-blog">Blog</a></li>
+    <li><a href="#section-contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="page-top">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Architecture &amp; Interior Design</div>
+    <h1 class="hero-title">Designing <em>Timeless</em><br>Spaces</h1>
+    <p class="hero-sub">Crafting architecture that blends creativity with functionality.</p>
+    <a href="#section-about" class="btn-primary">Discover More</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="section-about">
+  <div class="about-image-wrap fade-up">
+    <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80&fit=crop" alt="Architecture"/>
+  </div>
+  <div class="fade-up">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Innovative Design,<br>Tailored Solutions</h2>
+    <p class="about-accent">Elevating architecture with context and care.</p>
+    <hr class="divider"/>
+    <p class="about-text">BRR Design Studio Pvt. Ltd. is committed to delivering context-sensitive and user-centered architectural solutions. Combining imaginative vision with precise methodologies, we aim to transform ideas into realities that not only align with surroundings but actively improve both form and human interaction.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">150+</div>
+        <div class="stat-lbl">Projects Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl">Expert Team</div>
+      </div>
+    </div>
+    <a href="#section-services" class="btn-primary">Our Services</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="section-services">
+  <div class="section-label fade-up">What We Offer</div>
+  <h2 class="section-title fade-up">Services</h2>
+  <hr class="divider fade-up"/>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-title">Architectural Design</div>
+      <p class="service-desc">From concept development to detailed drawings, we shape spaces that reflect your vision while meeting site conditions, budget goals, and project timelines.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-title">Interior Design</div>
+      <p class="service-desc">We craft cohesive interiors aligned with your architecture and lifestyle, emphasizing comfort, durability, and a polished finish across residential and commercial projects.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-title">Landscaping Design</div>
+      <p class="service-desc">We create outdoor environments that enhance site aesthetics, usability, and long-term value for residential and commercial projects.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <div class="service-title">Urban Planning</div>
+      <p class="service-desc">We prepare master plans, zoning guidelines, and stakeholder-driven frameworks that support efficient mobility, resilient utilities, and high-quality urban environments.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">05</div>
+      <div class="service-title">Structural Design</div>
+      <p class="service-desc">We deliver engineered structural systems aligned with architectural intent and project performance requirements, ensuring safe and code-compliant building frameworks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / TESTIMONIALS -->
+<section id="section-projects">
+  <div class="section-label fade-up">Client Stories</div>
+  <h2 class="section-title fade-up">Projects</h2>
+  <hr class="divider fade-up"/>
+  <div class="testimonials-grid">
+    <div class="testimonial fade-up">
+      <p class="testimonial-text">BRR Design Studio's innovative approach brought life and vibrancy to my workspace. The team understood exactly what I needed.</p>
+      <div class="testimonial-author">Rima Thapa Magar</div>
+      <div class="testimonial-role">Business Owner</div>
+    </div>
+    <div class="testimonial fade-up">
+      <p class="testimonial-text">An incredible studio! My home renovation project turned out exactly as I envisioned. Every detail was executed with care.</p>
+      <div class="testimonial-author">Asmi Chhetri</div>
+      <div class="testimonial-role">Satisfied Customer</div>
+    </div>
+    <div class="testimonial fade-up">
+      <p class="testimonial-text">The team's talent and professionalism transformed our community center into a functional yet beautiful space for everyone.</p>
+      <div class="testimonial-author">Hari Basnet</div>
+      <div class="testimonial-role">Community Project</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="section-portfolio">
+  <div class="section-label fade-up">Our Work</div>
+  <h2 class="section-title fade-up">Portfolio</h2>
+  <hr class="divider fade-up"/>
+  <div class="portfolio-grid">
+    <div class="portfolio-item pi-1 fade-up">
+      <div class="portfolio-overlay">
+        <div class="portfolio-label">Landscapes</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-2 fade-up">
+      <div class="portfolio-overlay">
+        <div class="portfolio-label">Urban</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-3 fade-up">
+      <div class="portfolio-overlay">
+        <div class="portfolio-label">Architectural</div>
+      </div>
+    </div>
+    <div class="portfolio-item pi-4 fade-up">
+      <div class="portfolio-overlay">
+        <div class="portfolio-label">Interior Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="section-team">
+  <div class="section-label fade-up">Our People</div>
+  <h2 class="section-title fade-up">Team</h2>
+  <hr class="divider fade-up"/>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">MA</div>
+      <div class="team-name">Manoj Ale Magar</div>
+      <div class="team-role">Principal Architect</div>
+      <p class="team-bio">Founder and Principal Architect guiding with visionary spatial planning, sustainable design principles, and contextual architecture.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">SS</div>
+      <div class="team-name">Santosh Shrestha</div>
+      <div class="team-role">Structural Engineer</div>
+      <p class="team-bio">Dedicated structural engineer with expertise in delivering safe and innovative building frameworks.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">NM</div>
+      <div class="team-name">Nisha Magar</div>
+      <div class="team-role">Architect</div>
+      <p class="team-bio">Creative architect passionate about blending form and function to produce meaningful spaces.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">RB</div>
+      <div class="team-name">Riya Basnet</div>
+      <div class="team-role">Architect</div>
+      <p class="team-bio">Detail-oriented architect committed to crafting elegant solutions that elevate the human experience.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">SS</div>
+      <div class="team-name">Sameep Shrestha</div>
+      <div class="team-role">Civil Engineer</div>
+      <p class="team-bio">Civil engineer ensuring every project is built on a strong, reliable, and sustainable foundation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="section-blog">
+  <div class="section-label fade-up">Insights</div>
+  <h2 class="section-title fade-up">Blog</h2>
+  <hr class="divider fade-up"/>
+  <div class="blog-grid">
+    <div class="blog-card fade-up">
+      <div class="blog-img">🏠</div>
+      <div class="blog-content">
+        <div class="blog-date">December 02, 2025</div>
+        <div class="blog-title-text">Transforming Spaces with Interior Design</div>
+        <p class="blog-excerpt">Explore how thoughtful interior design choices can completely redefine how a space feels and functions.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">🏗️</div>
+      <div class="blog-content">
+        <div class="blog-date">December 02, 2025</div>
+        <div class="blog-title-text">Concept to Construction</div>
+        <p class="blog-excerpt">A behind-the-scenes look at how our architectural ideas evolve from the first sketch to the finished build.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">🖥️</div>
+      <div class="blog-content">
+        <div class="blog-date">December 02, 2025</div>
+        <div class="blog-title-text">3D Visualization & Virtual Experience</div>
+        <p class="blog-excerpt">How cutting-edge 3D technology allows our clients to experience their future spaces before breaking ground.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="section-contact">
+  <div class="section-label fade-up">Get In Touch</div>
+  <h2 class="section-title fade-up">Contact</h2>
+  <hr class="divider fade-up"/>
+  <div class="contact-layout">
+    <div class="fade-up">
+      <div class="contact-row">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">Sindhulimadhi, Nepal - 45900</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">
+            <a href="tel:+9779812171555">+977-9812171555 (Ar. Manoj Ale Magar)</a><br>
+            <a href="tel:+9779800812049">+977-9800812049</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:brrdesignstudio2025@gmail.com">brrdesignstudio2025@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-val">Sunday – Friday: 09:30 – 17:00</div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;display:flex;gap:0.75rem;">
+        <a href="#" class="social-link" aria-label="Facebook">f</a>
+        <a href="#" class="social-link" aria-label="Instagram">&#x1F4F7;</a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" placeholder="+977 ..."/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your project..."></textarea>
+      </div>
+      <button class="btn-submit">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BRR Design Studio &amp; Builders Pvt. Ltd.</div>
+  <div class="footer-copy">Copyright &copy; 2026 All rights reserved</div>
+  <div class="social-links">
+    <a href="#" class="social-link">f</a>
+    <a href="#" class="social-link">&#9654;</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger sibling cards
+  document.querySelectorAll('.services-grid, .testimonials-grid, .portfolio-grid, .team-grid, .blog-grid').forEach(grid => {
+    grid.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 80}ms`;
+    });
+  });
+</script>
+</body>
+</html>
